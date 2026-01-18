@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* WAJIB: Supaya Tailwind v4 ngenalin class .dark */
+@variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Transisi halus buat perubahan warna tema */
+*, ::after, ::before {
+  @apply transition-colors duration-300;
+}
+
+/* Animasi Custom: Lebih smooth dibanding ease-out biasa */
+.reveal {
+  will-change: transform, opacity;
+  transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Burger Menu Sidebar */
+#mobile-menu {
+  will-change: transform;
+}
+#mobile-menu.active {
+  transform: translateX(0);
+}
+
+/* --- ANIMASI INFINITE SCROLL PORTFOLIO (BIG VERSION) --- */
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes scroll-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.animate-scroll-left-slow {
+  animation: scroll-left 40s linear infinite;
+}
+
+.animate-scroll-right-slow {
+  animation: scroll-right 40s linear infinite;
+}
+
+.scroller-track:hover {
+  animation-play-state: paused;
+}

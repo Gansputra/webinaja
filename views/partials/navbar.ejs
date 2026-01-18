@@ -1,0 +1,151 @@
+<link rel="stylesheet" href="/css/style.css">
+
+<nav id="main-navbar" class="fixed w-full z-50 top-0 left-0 transition-all duration-500 bg-transparent py-4">
+  <div class="container mx-auto px-6 flex items-center justify-between">
+    
+    <div id="nav-logo" class="text-2xl font-black tracking-tighter text-white transition-colors duration-300">
+      Webin<span class="text-blue-400">Aja</span>
+    </div>
+
+    <div class="hidden md:flex items-center gap-8">
+      <ul id="nav-links" class="flex items-center gap-8 text-sm font-medium text-gray-100">
+        <li><a href="#services" class="hover:text-blue-400 transition">Services</a></li>
+        <li><a href="#portfolio" class="hover:text-blue-400 transition">Portfolio</a></li>
+        <li><a href="#pricing" class="hover:text-blue-400 transition">Pricing</a></li>
+      </ul>
+
+      <button id="theme-toggle" class="p-2 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all cursor-pointer">
+        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1-0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
+        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-blue-100" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a href="#contact" id="nav-cta" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-2.5 px-6 rounded-full transition shadow-lg shadow-blue-500/30">Get Started</a>
+      <button id="burger-btn" class="md:hidden text-white p-2 outline-none cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="menu-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[55] hidden opacity-0 transition-opacity duration-500"></div>
+
+<div id="mobile-menu" class="fixed inset-y-0 right-0 w-72 bg-white dark:bg-gray-950 shadow-[-15px_0_40px_rgba(0,0,0,0.3)] translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] z-[60] p-10 md:hidden">
+  <button id="close-menu" class="absolute top-6 right-6 text-gray-400 hover:text-red-500 text-2xl cursor-pointer">✕</button>
+  
+  <div class="mt-12">
+    <div class="text-xl font-black text-gray-900 dark:text-white mb-10 tracking-tighter">
+      Webin<span class="text-blue-500">Aja</span>
+    </div>
+    <ul class="flex flex-col gap-8 text-lg font-bold text-gray-800 dark:text-white">
+      <li><a href="#services" class="mob-link hover:text-blue-600 transition">Services</a></li>
+      <li><a href="#portfolio" class="mob-link hover:text-blue-600 transition">Portfolio</a></li>
+      <li><a href="#pricing" class="mob-link hover:text-blue-600 transition">Pricing</a></li>
+      <li class="pt-8 border-t border-gray-100 dark:border-gray-800">
+        <button id="theme-toggle-mob" class="w-full text-left text-xs flex items-center justify-between uppercase tracking-widest text-gray-400 font-bold">
+          Ganti Mode <span class="dark:hidden">🌙</span><span class="hidden dark:inline">☀️</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  const navbar = document.getElementById('main-navbar');
+  const navLinks = document.getElementById('nav-links');
+  const navLogo = document.getElementById('nav-logo');
+  const burgerBtn = document.getElementById('burger-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeBtn = document.getElementById('close-menu');
+  const backdrop = document.getElementById('menu-backdrop');
+
+  // --- 1. NAVBAR SYNC (SCROLL) ---
+  function syncNavbar() {
+    const isScrolled = window.scrollY > 50;
+    const isDark = document.documentElement.classList.contains('dark');
+
+    if (isScrolled) {
+      navbar.classList.add('bg-white', 'dark:bg-gray-950', 'shadow-md', 'py-3');
+      navbar.classList.remove('bg-transparent', 'py-4');
+      const textColor = (isDark) ? "white" : "#111827"; 
+      navLinks.style.color = textColor;
+      navLogo.style.color = textColor;
+      burgerBtn.style.color = textColor;
+    } else {
+      navbar.classList.add('bg-transparent', 'py-4');
+      navbar.classList.remove('bg-white', 'dark:bg-gray-950', 'shadow-md', 'py-3');
+      navLinks.style.color = "#f3f4f6"; 
+      navLogo.style.color = "white";
+      burgerBtn.style.color = "white";
+    }
+  }
+
+  // --- 2. THEME LOGIC ---
+  const lightIcon = document.getElementById('theme-toggle-light-icon');
+  const darkIcon = document.getElementById('theme-toggle-dark-icon');
+
+  function updateThemeIcons() {
+    if (document.documentElement.classList.contains('dark')) {
+      lightIcon.classList.remove('hidden');
+      darkIcon.classList.add('hidden');
+    } else {
+      darkIcon.classList.remove('hidden');
+      lightIcon.classList.add('hidden');
+    }
+  }
+
+  function toggleTheme() {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+    updateThemeIcons();
+    syncNavbar();
+  }
+
+  // --- 3. SMOOTH SIDEBAR ANIMATION ---
+  function openMenu() {
+    // Backdrop Muncul
+    backdrop.classList.remove('hidden');
+    // Force Reflow biar transisi opacity jalan
+    void backdrop.offsetWidth; 
+    backdrop.classList.add('opacity-100');
+    
+    // Sidebar Meluncur
+    mobileMenu.classList.remove('translate-x-full');
+    mobileMenu.classList.add('translate-x-0');
+    
+    document.body.style.overflow = 'hidden'; // Lock Scroll
+  }
+
+  function closeMenu() {
+    // Sidebar Keluar
+    mobileMenu.classList.remove('translate-x-0');
+    mobileMenu.classList.add('translate-x-full');
+    
+    // Backdrop Hilang
+    backdrop.classList.remove('opacity-100');
+    
+    setTimeout(() => {
+      if (!mobileMenu.classList.contains('translate-x-0')) {
+        backdrop.classList.add('hidden');
+        document.body.style.overflow = ''; // Unlock Scroll
+      }
+    }, 500); // Harus sama dengan duration-500
+  }
+
+  // Init
+  if (localStorage.getItem('color-theme') === 'dark' || (!localStorage.getItem('color-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+  }
+  updateThemeIcons();
+  syncNavbar();
+
+  // Events
+  document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+  document.getElementById('theme-toggle-mob').addEventListener('click', toggleTheme);
+  window.addEventListener('scroll', syncNavbar);
+  burgerBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  backdrop.addEventListener('click', closeMenu);
+  document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', closeMenu));
+</script>

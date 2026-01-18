@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>WebinAja - Solusi Website Profesional</title>
+  
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-white dark:bg-gray-950 transition-colors duration-500">
+
+<%- include('partials/navbar') %>
+<section id="hero" class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+  <div class="relative z-20 text-center text-white px-6 max-w-4xl">
+    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 drop-shadow-2xl">
+      Bikin Website Profesional <span class="text-blue-400">Tanpa Ribet</span>
+    </h1>
+    <p class="text-lg md:text-2xl font-light mb-10 drop-shadow-lg opacity-90">
+      WebinAja siap bantu bisnis mu tampil online dengan cepat & modern.
+    </p>
+    <div class="flex flex-col md:flex-row gap-4 justify-center">
+      <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-full transition-all hover:scale-105 shadow-xl">Konsultasi Sekarang</a>
+      <a href="#services" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 font-bold py-4 px-10 rounded-full transition-all">Lihat Layanan</a>
+    </div>
+  </div>
+  <div class="absolute z-10 inset-0 bg-black/60"></div>
+  <video src="/media/IklanWebinAja.mp4" autoplay muted loop class="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover"></video>
+</section>
+
+<section id="services" class="py-24 bg-gray-50 dark:bg-gray-900 transition-colors">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-4xl font-bold mb-4 text-gray-900 dark:text-white">Layanan Unggulan</h2>
+    <p class="text-gray-600 dark:text-gray-400 mb-16 max-w-2xl mx-auto">Solusi digital lengkap untuk bisnis lu.</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <% ['Landing Page', 'E-Commerce', 'Company Profile'].forEach((title, i) => { %>
+        <div class="reveal opacity-0 translate-y-10 transition-all duration-700 bg-white dark:bg-gray-800 p-10 rounded-2xl border border-gray-100 dark:border-gray-700 hover:shadow-2xl hover:-translate-y-2 cursor-pointer">
+          <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-6 mx-auto text-2xl">🌐</div>
+          <h3 class="text-xl font-bold mb-4 dark:text-white"><%= title %></h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm">Website berkualitas tinggi dengan desain responsif.</p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" class="py-24 bg-white dark:bg-gray-950 transition-colors duration-500 overflow-hidden">
+  <div class="container mx-auto px-6 text-center mb-20">
+    <h2 class="text-4xl md:text-5xl font-black mb-6 text-gray-900 dark:text-white tracking-tighter">Karya Terbaik Kami</h2>
+    <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto text-lg">
+      Bukan cuma sekadar website, tapi solusi digital yang bikin bisnis mu naik level.
+    </p>
+  </div>
+
+  <div class="relative w-full">
+    <div class="absolute inset-y-0 left-0 w-20 md:w-64 bg-gradient-to-r from-white dark:from-gray-950 to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute inset-y-0 right-0 w-20 md:w-64 bg-gradient-to-l from-white dark:from-gray-950 to-transparent z-10 pointer-events-none"></div>
+
+    <div class="flex overflow-hidden mb-12">
+      <div class="flex gap-12 animate-scroll-left-slow scroller-track py-6">
+        <% 
+          const row1 = [
+            {t: 'Landing Page FiberNet', img: '/media/Gambar/lp1.png'},
+            {t: 'Landing Page PulseRobot', img: '/media/Gambar/lp2.png'},
+            {t: 'Landing Page Blog', img: '/media/Gambar/lp3.png'},
+            {t: 'Point Of Sales SaaS', img: '/media/Gambar/pos.png'}
+          ];
+          const row1Full = [...row1, ...row1]; 
+        %>
+        <% row1Full.forEach((item, i) => { %>
+          <div class="flex-shrink-0 w-[450px] md:w-[650px] aspect-video relative group rounded-[2rem] overflow-hidden shadow-2xl border border-gray-100 dark:border-gray-800">
+            
+            <img src="<%= item.img %>" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+              <span class="bg-white text-black font-bold px-8 py-3 rounded-full scale-50 group-hover:scale-100 transition-transform duration-500">Lihat Project</span>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+              <h3 class="text-white text-2xl font-bold"><%= item.t %></h3>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="flex overflow-hidden mb-12">
+      <div class="flex gap-12 animate-scroll-right-slow scroller-track py-6">
+        <% 
+          const row2 = [
+            {t: 'Server Hosting', img: '/media/Gambar/server_hosting.png'},
+            {t: 'Sistem Admin', img: '/media/Gambar/sistem_admin.png'},
+            {t: 'Landing Page 3', img: '/media/Gambar/lp3.png'},
+            {t: 'Point Of Sales SaaS 2', img: '/media/Gambar/pos2.png'}
+          ];
+          const row2Full = [...row2, ...row2]; 
+        %>
+        <% row2Full.forEach((item, i) => { %>
+          <div class="flex-shrink-0 w-[450px] md:w-[650px] aspect-video relative group rounded-[2rem] overflow-hidden shadow-2xl border border-gray-100 dark:border-gray-800">
+            
+            <img src="<%= item.img %>" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+              <span class="bg-white text-black font-bold px-8 py-3 rounded-full scale-50 group-hover:scale-100 transition-transform duration-500">Lihat Project</span>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+              <h3 class="text-white text-2xl font-bold"><%= item.t %></h3>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="py-24 bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
+  <div class="container mx-auto px-6 text-center mb-16">
+    <h2 class="text-4xl md:text-5xl font-black mb-6 text-gray-900 dark:text-white tracking-tighter">Pilihan Paket Hemat</h2>
+    <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto text-lg">
+      Pilih paket yang paling pas buat kebutuhan bisnis mu. Harga jujur, kualitas bintang lima.
+    </p>
+  </div>
+
+  <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+    
+    <div class="reveal opacity-0 translate-y-20 bg-white dark:bg-gray-800 p-10 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col transition-all duration-500 hover:shadow-2xl">
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Starter</h3>
+      <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">Cocok buat UMKM / Pribadi</p>
+      <div class="text-4xl font-black text-blue-600 mb-8">
+        <span class="text-lg font-bold">Rp</span> 1.5jt <span class="text-sm text-gray-400 font-normal">/proyek</span>
+      </div>
+      
+      <ul class="space-y-4 mb-10 flex-grow text-left">
+        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <span class="text-green-500 text-xl font-bold">✓</span> 1 Halaman Landing Page
+        </li>
+        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <span class="text-green-500 text-xl font-bold">✓</span> Gratis Domain & Hosting
+        </li>
+        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <span class="text-green-500 text-xl font-bold">✓</span> Responsive Design
+        </li>
+        <li class="flex items-center gap-3 text-gray-400 line-through">
+          ✕ Custom SEO Pro
+        </li>
+      </ul>
+
+      <a href="#contact" class="w-full py-4 rounded-2xl border-2 border-blue-600 text-blue-600 font-bold hover:bg-blue-600 hover:text-white transition-all text-center">
+        Pilih Paket
+      </a>
+    </div>
+
+    <div class="reveal opacity-0 translate-y-20 bg-white dark:bg-gray-800 p-10 rounded-[2.5rem] shadow-xl border-2 border-blue-600 flex flex-col relative transition-all duration-500 hover:shadow-blue-500/20 scale-105 z-10">
+      <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-blue-600 text-white px-6 py-1 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">
+        Most Popular
+      </div>
+      
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Business</h3>
+      <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">Pilihan paling laku buat Bisnis</p>
+      <div class="text-4xl font-black text-blue-600 mb-8">
+        <span class="text-lg font-bold">Rp</span> 3.5jt <span class="text-sm text-gray-400 font-normal">/proyek</span>
+      </div>
+      
+      <ul class="space-y-4 mb-10 flex-grow text-left">
+        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <span class="text-green-500 text-xl font-bold">✓</span> Up to 5 Halaman Web
+        </li>
+        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <span class="text-green-500 text-xl font-bold">✓</span> Gratis Domain & Hosting
+        </li>
+        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <span class="text-green-500 text-xl font-bold">✓</span> SEO Optimization Basic
+        </li>
+        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <span class="text-green-500 text-xl font-bold">✓</span> Fitur Chat WhatsApp
+        </li>
+      </ul>
+
+      <a href="#contact" class="w-full py-4 rounded-2xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/40 text-center">
+        Ambil Paket Ini
+      </a>
+    </div>
+
+    <div class="reveal opacity-0 translate-y-20 bg-white dark:bg-gray-800 p-10 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col transition-all duration-500 hover:shadow-2xl">
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Agency</h3>
+      <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">Full Custom untuk Perusahaan Besar</p>
+      <div class="text-4xl font-black text-blue-600 mb-8 text-nowrap">
+        <span class="text-lg font-bold">Rp</span> 7.5jt+ <span class="text-sm text-gray-400 font-normal">/proyek</span>
+      </div>
+      
+      <ul class="space-y-4 mb-10 flex-grow text-left">
+        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <span class="text-green-500 text-xl font-bold">✓</span> Custom CMS / Dashboard
+        </li>
+        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <span class="text-green-500 text-xl font-bold">✓</span> E-Commerce Integrasi
+        </li>
+        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <span class="text-green-500 text-xl font-bold">✓</span> Full SEO Strategy
+        </li>
+        <li class="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <span class="text-green-500 text-xl font-bold">✓</span> Support Maintenance 1 Thn
+        </li>
+      </ul>
+
+      <a href="#contact" class="w-full py-4 rounded-2xl border-2 border-blue-600 text-blue-600 font-bold hover:bg-blue-600 hover:text-white transition-all text-center text-nowrap">
+        Hubungi Kami
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact" class="py-24 bg-white dark:bg-gray-950 transition-colors duration-500">
+  <div class="container mx-auto max-w-5xl px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+    <div>
+      <h2 class="text-4xl font-bold mb-6 text-gray-900 dark:text-white">Siap Go Digital?</h2>
+      <p class="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+        Jangan biarkan kompetitor mu lebih dulu online. Isi form di samping atau hubungi kami langsung via WhatsApp untuk diskusi gratis.
+      </p>
+      <div class="space-y-4">
+        <div class="flex items-center gap-4 text-gray-700 dark:text-gray-300">
+          <span class="font-bold">📍 Lokasi:</span> Surakarta, Jawa Tengah
+        </div>
+        <div class="flex items-center gap-4 text-gray-700 dark:text-gray-300">
+          <span class="font-bold">📧 Email:</span> hello@webinaja.com
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gray-50 dark:bg-gray-900 p-8 md:p-10 rounded-3xl shadow-inner border border-gray-100 dark:border-gray-800">
+      <form action="/contact" method="POST" class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Nama Lengkap</label>
+          <input type="text" name="name" class="w-full p-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Contoh: Sahroni" required />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Email Bisnis</label>
+          <input type="email" name="email" class="w-full p-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="email@bisnismu.com" required />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Pesan</label>
+          <textarea name="message" rows="4" class="w-full p-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Ceritakan proyek mu..."></textarea>
+        </div>
+        <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-200">Kirim Penawaran</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="success-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+  
+  <div class="bg-white dark:bg-gray-900 w-full max-w-sm rounded-[2.5rem] p-8 text-center shadow-2xl transform scale-90 transition-transform duration-300" id="modal-box">
+    
+    <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl animate-bounce">
+      ✓
+    </div>
+
+    <h3 class="text-2xl font-black text-gray-900 dark:text-white mb-2 tracking-tight">Berhasil Terkirim!</h3>
+    <p class="text-gray-500 dark:text-gray-400 mb-8 leading-relaxed">Pesan mu udah masuk ke radar WebinAja. Tim kita bakal segera hubungin mu.
+    </p>
+
+    <button id="close-modal" class="w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold py-4 rounded-2xl hover:bg-blue-600 dark:hover:bg-blue-400 dark:hover:text-white transition-all shadow-lg cursor-pointer">
+      Siap, Oke!
+    </button>
+  </div>
+</div>
+
+<script>
+
+  const contactForm = document.querySelector('form[action="/contact"]');
+  const successModal = document.getElementById('success-modal');
+  const modalBox = document.getElementById('modal-box');
+  const closeModal = document.getElementById('close-modal');
+
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const btn = contactForm.querySelector('button[type="submit"]');
+    const originalText = btn.innerText;
+    btn.innerText = "Mengirim...";
+    btn.disabled = true;
+
+    const name = contactForm.querySelector('input[name="name"]').value;
+    const email = contactForm.querySelector('input[name="email"]').value;
+    const message = contactForm.querySelector('textarea[name="message"]').value;
+
+    const formData = new URLSearchParams(new FormData(contactForm));
+
+    try {
+      const response = await fetch('/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData
+      });
+
+      if (response.ok) {
+        const myPhone = "<NomorMu>";
+        const waMessage = `Halo WebinAja! 👋%0A%0A` +
+                          `Saya ingin konsultasi proyek website:%0A` +
+                          `*Nama:* ${name}%0A` +
+                          `*Email:* ${email}%0A` +
+                          `*Pesan:* ${message}`;
+
+        const waLink = `https://api.whatsapp.com/send?phone=${myPhone}&text=${waMessage}`;
+        successModal.classList.remove('hidden');
+        void successModal.offsetWidth; 
+        successModal.classList.add('opacity-100');
+        modalBox.classList.remove('scale-90');
+        modalBox.classList.add('scale-100');
+        contactForm.reset();
+
+        setTimeout(() => {
+          window.open(waLink, '_blank');
+        }, 1500);
+
+      } else {
+        throw new Error('Gagal simpan database');
+      }
+
+    } catch (error) {
+      alert("Waduh, koneksi lagi bermasalah bro!");
+    } finally {
+      btn.innerText = originalText;
+      btn.disabled = false;
+    }
+  });
+
+  closeModal.addEventListener('click', () => {
+    successModal.classList.remove('opacity-100');
+    modalBox.classList.add('scale-90');
+    setTimeout(() => {
+      successModal.classList.add('hidden');
+    }, 300);
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          entry.target.classList.remove('opacity-0', 'translate-y-20', 'translate-y-10');
+        } else {
+          entry.target.classList.remove('opacity-100', 'translate-y-0');
+          // Reset ke posisi bawah (lebih jauh biar smooth pas naik lagi)
+          entry.target.classList.add('opacity-0', 'translate-y-10');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  });
+</script>
+</body>
+</html>
+<%- include('partials/footer') %>
